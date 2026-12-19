@@ -161,6 +161,7 @@ public class QuestSwordMod implements ModInitializer {
 
     private static final List<Task> TASKS = new ArrayList<>();
 
+    private static MinecraftServer SERVER = null;
     private static int NOW = 0;
     private static int CHAIN_DEPTH = 0;
 
@@ -168,6 +169,7 @@ public class QuestSwordMod implements ModInitializer {
     public void onInitialize() {
         // ---- Тик сервера: выдача/обновление меча, полоска квеста, пассивки, отложенные задачи
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            SERVER = server;
             NOW = server.getTicks();
 
             List<Task> due = new ArrayList<>();
@@ -599,7 +601,7 @@ public class QuestSwordMod implements ModInitializer {
 
     /** Находит ServerWorld, в котором находится сущность (без зависимости от переименований в маппингах). */
     private static ServerWorld worldOf(Entity e) {
-        MinecraftServer server = e.getServer();
+        MinecraftServer server = SERVER;
         if (server == null) {
             return null;
         }
